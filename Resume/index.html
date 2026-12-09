@@ -129,7 +129,8 @@
       <div class="tech"><span>React</span><span>Node.js</span><span>Flutter</span><span>Docker</span><span>Jenkins</span><span>AWS</span></div>
 
       <div class="actions">
-        <a class="btn primary" id="dl" href="https://drive.google.com/uc?export=download&id=1eOz3ikrgYM9fB5kURjltkLRyLO3PDs5r">
+        <!-- Direct download: PDF is hosted in this repo, next to index.html -->
+        <a class="btn primary" id="dl" href="Shantanu_Belsare_Resume.pdf" download="Shantanu_Belsare_Resume.pdf">
           <span class="spin" aria-hidden="true"></span>
           <span id="lbl">Download PDF</span>
         </a>
@@ -186,6 +187,7 @@
 <script>
 (function(){
   var PAGE_URL='https://shantanu58.github.io/Resume/';
+  var FILE='Shantanu_Belsare_Resume.pdf';
 
   /* ---------- 3D tilt ---------- */
   var card=document.getElementById('card');
@@ -204,7 +206,7 @@
       lbl=document.getElementById('lbl'),
       msg=document.getElementById('msg'),
       cancelBtn=document.getElementById('cancel'),
-      url=btn.href, timer=null, busy=false;
+      timer=null, busy=false;
 
   function wasDownloaded(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
   function markDownloaded(){ try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){} }
@@ -219,7 +221,7 @@
     }else if(state==='done'){
       btn.classList.add('done');
       lbl.textContent='Downloaded \u2713';
-      setMsg('<b>Download complete.</b> Check your Downloads folder. Tap again to download once more.');
+      setMsg('<b>Download started.</b> Check your Downloads folder. If nothing happened, tap the button again.');
     }else if(state==='again'){
       btn.classList.add('again');
       lbl.textContent='Already downloaded';
@@ -237,6 +239,17 @@
     setMsg('Auto-download cancelled. Tap <b>Download PDF</b> when you are ready.');
   }
 
+  /* Direct download of the PDF hosted on this site (works on mobile) */
+  function triggerDownload(){
+    var a=document.createElement('a');
+    a.href=FILE;
+    a.download=FILE;
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
   function startDownload(auto){
     if(busy) return;
     busy=true;
@@ -244,7 +257,7 @@
     cancelBtn.hidden=true;
     setState('loading');
     markDownloaded();
-    if(auto){ window.location.href=url; }   /* a real click already downloads by itself */
+    if(auto){ triggerDownload(); }   /* a real tap on the button already downloads by itself */
     setTimeout(function(){ setState('done'); busy=false; },2000);
   }
 
